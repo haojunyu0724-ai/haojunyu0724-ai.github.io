@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Junyu Hao · 郝钧宇 | Ocean Engineering</title>
+<meta name="description" content="Junyu Hao 郝钧宇 · Floating offshore wind, structural mechanics and ocean engineering at Tsinghua University.">
+<meta name="theme-color" content="#060f20">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="content.js"></script>
+<script defer src="page.js"></script>
+<script defer src="ocean.js"></script>
+</head>
+<body>
+<header>
+<a href="#top" class="brand"><img src="assets/mark.svg" alt="">Junyu Hao</a>
+<nav id="links"></nav>
+<div class="actions"><button id="lang" aria-label="Switch language">中文</button><button id="menu" aria-controls="links" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</header>
+<main>
+<section id="top">
+<div class="sky"></div>
+<canvas id="lights" aria-hidden="true"></canvas>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="farm" aria-hidden="true"></div>
+<canvas id="ocean" aria-hidden="true"></canvas>
+<div class="hero">
+<p class="hi" id="hi">Hi, I’m</p>
+<h1>Junyu Hao<svg viewBox="0 0 450 43" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ink"><stop stop-color="#54efff"/><stop offset=".48" stop-color="#80eeff"/><stop offset="1" stop-color="#c59afd"/></linearGradient></defs><path stroke="url(#ink)" d="M4 31Q138 0 429 10Q454 12 437 14Q303 13 200 33"/></svg></h1>
+<p id="affil"></p>
+<div class="contact"></div>
+</div>
+<a href="#intro" class="scroll"><span id="cue">Scroll</span><svg viewBox="0 0 20 26"><path d="M10 1V23M3 16L10 23L17 16"/></svg></a>
+<div id="scenes" role="group">
+<button data-scene="0"><span></span></button><button data-scene="1"><span></span></button><button data-scene="2"><span></span></button>
+</div>
+<button id="pause"></button>
+</section>
+<div class="wrap" id="body"></div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title"><div id="inside"></div><button class="close" aria-label="Close" autofocus>×</button></dialog>
+</body></html>
