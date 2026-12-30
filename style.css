@@ -12,10 +12,10 @@ header{display:flex;position:fixed;top:20px;z-index:10;align-items:center;justif
 .brand img{width:32px}
 nav,.actions{display:flex;align-items:center;gap:4px}
 nav{position:absolute;left:51%;transform:translateX(-50%)}
-nav a,#lang{font-weight:500;font-size:14px;color:#b4c8de;transition:.2s;padding:6px clamp(8px,1vw,16px);border-radius:40px}
+nav a{font-weight:500;font-size:14px;color:#b4c8de;transition:.2s;padding:6px clamp(8px,1vw,16px);border-radius:40px}
 nav .active{color:var(--accent);background:#4fbbf130}
-#lang{border:1px solid #aad5f637;color:#d3e6fb;padding:4px 14px;font-size:13px}
-#lang:hover{background:#70c6ff2e}
+
+
 #menu{display:none}
 #top{height:100vh;height:100svh;min-height:630px;position:relative;overflow:hidden;isolation:isolate;background:#060f20}
 .sky,#farm,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -40,7 +40,7 @@ h1 svg{position:absolute;width:62%;height:18%;bottom:-.08em;left:34%;stroke:#58d
 .wrap,footer{width:min(1060px,86%);margin:auto}
 .wrap section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:85px;position:relative}
 h2{font-size:clamp(30px,3vw,40px);line-height:1.18;letter-spacing:-.035em;font-weight:600;margin-bottom:30px}
-:lang(zh-CN) h2{letter-spacing:0}
+
 #intro{display:grid;grid-template-columns:1fr 28%;gap:8%;align-items:center;padding-top:80px}
 #intro h2{font-size:clamp(38px,4.5vw,60px);margin-bottom:24px}
 #intro h2 span{font-size:.43em;letter-spacing:.04em;color:var(--accent);font-weight:400}
@@ -150,7 +150,7 @@ figure{width:100%}figure img{height:auto;max-height:210px}
 @media(max-width:759px){
 .radar{padding:20px}.radar p{max-width:100%;font-size:15px}.scope{right:-16%;top:-28%;width:60%;opacity:.35}
 .fields{gap:5px 14px;margin-top:17px}.fields button{font-size:14px;padding:5px 0}.fields sup{display:none}
-:lang(en) .fields{display:grid;grid-template-columns:auto auto;justify-content:start;gap:5px 22px}.fields button{text-align:left}
+.fields{gap:4px 16px}.fields button{text-align:left}
 .experiment{padding:12px}.legend{font-size:12px}
 }
 
@@ -194,3 +194,21 @@ figure{width:100%}figure img{height:auto;max-height:210px}
 #intro .contact{gap:12px 22px}
 @media(max-width:450px){.hero .contact{gap:12px}.hero .contact a{gap:5px;font-size:13px}.hero .contact svg{width:16px}}
 @media(max-width:365px){.hero .contact{gap:9px}.hero .contact a{gap:4px}}
+
+.language{position:relative;display:flex;align-items:center;gap:7px;border:1px solid #aad5f64d;border-radius:30px;padding:6px 12px;color:#e0f4ff;font:600 13px/1.4 "Segoe UI",sans-serif}
+.language svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.5}
+.language::after{content:"";width:5px;height:5px;border-bottom:1.5px solid;border-right:1.5px solid;transform:translateY(-1px) rotate(45deg)}
+.language:focus-within,.language:hover{border-color:var(--accent);background:#25608042}
+#lang{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.credit{width:100%;font-size:14px;color:var(--muted);margin-top:2px}
+.credit a{color:var(--accent);text-underline-offset:3px}
+.credit a:hover{text-decoration:underline}
+#affil{max-width:49vw;text-wrap:balance}
+#body,dialog,footer{overflow-wrap:anywhere}
+.exp time{padding-right:10px}
+.detail small{display:block;margin-right:32px}
+.experiment output{white-space:nowrap}
+@media(min-width:831px){nav a{white-space:nowrap;padding-inline:clamp(6px,.8vw,13px)}}
+@media(min-width:831px) and (max-width:1100px){nav{left:53%}nav a{font-size:13px;padding-inline:5px}.brand{font-size:21px}.brand img{width:26px}}
+@media(max-width:759px){#affil{max-width:100%}.award{grid-template-columns:minmax(0,1fr) minmax(78px,30%);gap:10px}.project strong{font-size:20px}.language{padding:6px 10px}}
+@media(max-width:400px){#gallery h2{font-size:26px}.legend{flex-wrap:wrap}.experiment label{font-size:14px}.actions{gap:10px}}

@@ -16,7 +16,16 @@
 <header>
 <a href="#top" class="brand"><img src="assets/mark.svg" alt="">Junyu Hao</a>
 <nav id="links"></nav>
-<div class="actions"><button id="lang" aria-label="Switch language">中文</button><button id="menu" aria-controls="links" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+<div class="actions"><label class="language">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+<span id="languageCode" aria-hidden="true">EN</span>
+<select id="lang" aria-label="Language">
+<option value="en" lang="en">English</option>
+<option value="fr" lang="fr">Français</option>
+<option value="pt-BR" lang="pt-BR">Português</option>
+<option value="es" lang="es">Español</option>
+<option value="de" lang="de">Deutsch</option>
+</select></label><button id="menu" aria-controls="links" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </header>
 <main>
 <section id="top">

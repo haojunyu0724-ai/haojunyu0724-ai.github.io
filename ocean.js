@@ -6,19 +6,18 @@ let seed=7,moonX=0,hubX=0,hubY=0,rotorRadius=0,targetX=0,targetY=0,wind=0;
 let glimmers=[];
 const lights=$('lights'),l=lights.getContext('2d');
 const palettes=[
- {names:['Aurora','极光'],sky:['#35fcdc','#29e8ff','#a684ff','#f285ff','#8466ff'],sea:['#846a97','#283460','#092345','#081631'],spray:['#9dffed','#28e2ff','#368fea','#ccafff','#8877ff','#6d6cdc'],gold:'#ffb587'},
- {names:['Afterglow','晚霞'],sky:['#ffd383','#ffa468','#ff91b6','#dc6ac6','#cf5ca0'],sea:['#eb967b','#754369','#291f49','#11142f'],spray:['#ffe0a1','#ff9b90','#c45181','#ffb9dc','#c47dff','#8654ce'],gold:'#ffab63'},
- {names:['Moonlit sea','月夜'],sky:['#48bddd','#5de2ff','#527dff','#74baff','#5a50be'],sea:['#4688a6','#134a6c','#092746','#051831'],spray:['#b7fcff','#52caff','#2b84ed','#94f5ff','#28bce5','#3561c5'],gold:'#8fdaff'}
+ {name:'Aurora',sky:['#35fcdc','#29e8ff','#a684ff','#f285ff','#8466ff'],sea:['#846a97','#283460','#092345','#081631'],spray:['#9dffed','#28e2ff','#368fea','#ccafff','#8877ff','#6d6cdc'],gold:'#ffb587'},
+ {name:'Afterglow',sky:['#ffd383','#ffa468','#ff91b6','#dc6ac6','#cf5ca0'],sea:['#eb967b','#754369','#291f49','#11142f'],spray:['#ffe0a1','#ff9b90','#c45181','#ffb9dc','#c47dff','#8654ce'],gold:'#ffab63'},
+ {name:'Moonlit sea',sky:['#48bddd','#5de2ff','#527dff','#74baff','#5a50be'],sea:['#4688a6','#134a6c','#092746','#051831'],spray:['#b7fcff','#52caff','#2b84ed','#94f5ff','#28bce5','#3561c5'],gold:'#8fdaff'}
 ];
 let scene=0;
 try{scene=Number(localStorage.haoHorizon);if(!palettes[scene])scene=0}catch{scene=0}
 let palette=palettes[scene],lastLight=-1,curtains=[];
 function sceneLabels(){
- const zh=document.documentElement.lang!=='en';
- $('scenes').setAttribute('aria-label',zh?'切换海景':'Seascape');
+ $('scenes').setAttribute('aria-label',t('Seascape'));
  hero.dataset.scene=scene;
  $('scenes').querySelectorAll('button').forEach((btn,i)=>{
-  btn.title=palettes[i].names[+zh];btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',i===scene)
+  btn.title=t(palettes[i].name);btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',i===scene)
  });
  const ink=$('ink').children;
  ink[0].setAttribute('stop-color',palette.sky[0]);ink[1].setAttribute('stop-color',palette.sky[1]);ink[2].setAttribute('stop-color',palette.sky[3]);
@@ -334,7 +333,7 @@ function start(){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 const pause=$('pause')
 function label(){
 sceneLabels();
-let zh=document.documentElement.lang!=='en';hero.classList.toggle('paused',stopped);pause.title=stopped?(zh?'播放动画':'Play animation'):(zh?'暂停动画':'Pause animation');pause.setAttribute('aria-label',pause.title);pause.innerHTML='<svg viewBox="0 0 20 20" fill="currentColor">'+(stopped?'<path d="M6 3L17 10L6 17Z"/>':'<path d="M5 4H8V16H5ZM12 4H15V16H12Z"/>')+'</svg>'}
+hero.classList.toggle('paused',stopped);pause.title=stopped?t('Play animation'):t('Pause animation');pause.setAttribute('aria-label',pause.title);pause.innerHTML='<svg viewBox="0 0 20 20" fill="currentColor">'+(stopped?'<path d="M6 3L17 10L6 17Z"/>':'<path d="M5 4H8V16H5ZM12 4H15V16H12Z"/>')+'</svg>'}
 pause.onclick=()=>{stopped=!stopped;label();start()}
 hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();targetX=(e.clientX-box.left)/W-.5;targetY=(e.clientY-box.top)/H-.5})
 hero.addEventListener('pointerup',e=>{if(e.pointerType==='touch')targetX=targetY=0})
